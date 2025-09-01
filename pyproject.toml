@@ -1,0 +1,88 @@
+[tool.poetry]
+name = "hidream"
+version = "0.1.0"
+description = "HiDream diffusion sampling package for ComfyUI"
+authors = ["HiDream Team"]
+readme = "README.md"
+packages = [{include = "hi_diffusers"}, {include = "hidreamsampler.py"}]
+
+[tool.poetry.dependencies]
+python = "^3.8"
+transformers = ">=4.36.0"
+diffusers = ">=0.23.0"
+torch = ">=2.0.0"
+numpy = "*"
+Pillow = "*"
+packaging = "*"
+huggingface_hub = "*"
+safetensors = "*"
+optimum = "*"
+accelerate = "*"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^8.0.0"
+pytest-cov = "^4.1.0"
+pytest-mock = "^3.12.0"
+
+[tool.poetry.scripts]
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+norecursedirs = ["hi_diffusers", ".git", "build", "dist"]
+python_files = ["test_*.py", "*_test.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = [
+    "--strict-markers",
+    "--strict-config",
+    "--verbose",
+]
+markers = [
+    "unit: marks tests as unit tests (deselect with '-m \"not unit\"')",
+    "integration: marks tests as integration tests (deselect with '-m \"not integration\"')",
+    "slow: marks tests as slow (deselect with '-m \"not slow\"')",
+]
+filterwarnings = [
+    "error",
+    "ignore::UserWarning",
+    "ignore::DeprecationWarning",
+]
+
+[tool.coverage.run]
+source = ["hi_diffusers", "hidreamsampler"]
+omit = [
+    "tests/*",
+    "*/__init__.py",
+    "*/conftest.py",
+    "setup.py",
+    "*/migrations/*",
+    "*/venv/*",
+    "*/.venv/*",
+]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "def __repr__",
+    "if self.debug:",
+    "if settings.DEBUG",
+    "raise AssertionError",
+    "raise NotImplementedError",
+    "if 0:",
+    "if __name__ == .__main__.:",
+    "class .*\\bProtocol\\):",
+    "@(abc\\.)?abstractmethod",
+]
+show_missing = true
+precision = 2
+skip_covered = false
+
+[tool.coverage.html]
+directory = "htmlcov"
+
+[tool.coverage.xml]
+output = "coverage.xml"
